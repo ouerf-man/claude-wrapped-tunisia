@@ -22,12 +22,13 @@ const YEAR = Number(arg('year', new Date().getFullYear()));
 const OPEN = !argv.includes('--no-open');
 const CHAT = (v => (v && v !== true ? String(v) : null))(arg('chat', null));
 const OUT_DIR = path.resolve(String(arg('out', path.join(os.homedir(), 'claude-wrapped'))));
-const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
+const CLAUDE_DIRS = (v => (v && v !== true ? String(v).split(',').map(x => path.resolve(x.trim().replace(/^~(?=$|\/)/, os.homedir()))).filter(Boolean) : [process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude')]))(arg('dirs', null));
 const log = (...a) => process.stderr.write(a.join(' ') + '\n');
 
 // ---------- find transcripts ----------
-const projectsDir = path.join(CLAUDE_DIR, 'projects');
-if (!fs.existsSync(projectsDir) && !CHAT) {
+const projectsDirs = CLAUDE_DIRS.map(d => path.join(d, 'projects')).filter(p => fs.existsSync(p));
+const projectsDir = projectsDirs.join(', ') || CLAUDE_DIRS.map(d => path.join(d, 'projects')).join(', ');
+if (!projectsDirs.length && !CHAT) {
   log(`No Claude Code history found at ${projectsDir}. Run some Claude Code sessions first, or pass --chat <your claude.ai export zip>.`);
   process.exit(2);
 }
@@ -43,9 +44,9 @@ function walk(dir, out) {
   return out;
 }
 const groups = [];
-for (const d of (fs.existsSync(projectsDir) ? fs.readdirSync(projectsDir, { withFileTypes: true }) : [])) {
+for (const pd of projectsDirs) for (const d of fs.readdirSync(pd, { withFileTypes: true })) {
   if (!d.isDirectory()) continue;
-  const files = walk(path.join(projectsDir, d.name), []);
+  const files = walk(path.join(pd, d.name), []);
   if (files.length) groups.push({ files, size: files.reduce((a, f) => a + f.size, 0) });
 }
 const totalFiles = groups.reduce((a, g) => a + g.files.length, 0);
@@ -108,7 +109,7 @@ const pad = n => (n < 10 ? '0' + n : '' + n);
 const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const transcriptDays = new Set(Object.keys(A.days).filter(k => A.days[k].prompts || A.days[k].msgs));
 let extraDays = 0, extraPrompts = 0;
-try {
+for (const CLAUDE_DIR of CLAUDE_DIRS) try {
   const lines = fs.readFileSync(path.join(CLAUDE_DIR, 'history.jsonl'), 'utf8').split('\n');
   for (const l of lines) {
     if (!l) continue;
@@ -125,7 +126,7 @@ try {
     if (!A.firstPrompt || d.getTime() < A.firstPrompt.ts) A.firstPrompt = { ts: d.getTime(), text: t.replace(/\s+/g, ' ').slice(0, 160), project: o.project ? path.basename(o.project) : null };
   }
 } catch {}
-try {
+for (const CLAUDE_DIR of CLAUDE_DIRS) try {
   const sc = JSON.parse(fs.readFileSync(path.join(CLAUDE_DIR, 'stats-cache.json'), 'utf8'));
   for (const a of sc.dailyActivity || []) {
     if (!a.date?.startsWith(String(YEAR)) || transcriptDays.has(a.date)) continue;
