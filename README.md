@@ -2,31 +2,34 @@
 
 Your year with Claude, told like Spotify Wrapped, in Tunisian Derja and Tunisian colours. Type `/claude-wrapped` in Claude Code and it turns the history already on your computer into a story: your hours, top model, most-played skills, your biggest day, the receipts and your Claude personality, with an oud and darbuka soundtrack and a share card at the end.
 
-A Tunisian remix of [nateherkai/claude-wrapped](https://github.com/nateherkai/claude-wrapped) (presented by AIS). An unofficial fan project, not affiliated with Anthropic or Spotify.
+A Tunisian remix of [nateherkai/claude-wrapped](https://github.com/nateherkai/claude-wrapped). An unofficial fan project, not affiliated with Anthropic or Spotify.
 
-![Claude Wrapped Tunisian edition: cover, hours, top model, receipts, personality and the share card](docs/hero.jpg)
+![Claude Wrapped Tunisian edition: cover, hours, top model, biggest day, personality and the share card](docs/hero.jpg)
 
 ## What's Tunisian about it
 
 - **Derja everywhere.** Every slide is written in Tunisian Derja in Latin letters: "3aslema", "Yalla nebdew", "7allit Claude 214 nhar hal 3am", "El fatoura elli ma kholastech". Months and days are in Tunisian, and the clock uses 24-hour time.
+- **Painted backgrounds.** The big moments sit on Tunisian scenes: kallaline tiles under a horseshoe arch, a Gafsa margoum carpet, Tozeur brick patterns, a bougainvillea wall, Nabeul ceramics, olive branches, Sidi Bou Said, a medina night with lanterns, and a sticker sheet of chechia, harissa, khamsa and bambalouni. Text always sits in the calm part of the picture. Slides full of charts stay on plain colours, Spotify style.
 - **The colours.** Flag red, Sidi Bou Said blue, harissa, bougainvillea, Sahara sand, Djerba turquoise, olive, saffron and dark medina blue.
-- **The motifs.** A blue Sidi Bou Said door, the flag, jasmine, khamsa, 8-point stars, mashrabiya arches, a zellige pattern behind every slide and a carpet frieze along the bottom.
+- **The motifs.** On the plain slides: a blue Sidi Bou Said door, the flag, jasmine, khamsa, 8-point stars, a zellige pattern and a carpet frieze along the bottom.
 - **The soundtrack.** An oud plays a hijaz melody over a maqsoum darbuka groove (doum, tek), all generated live in the browser. Reveals get an oud strum, and build-ups get an oud run up the scale.
 - **Personalities in Derja.** El Mohandes, El Sahhar, El Patron, El Livreur, El Sanay3i, El Kateb, El Inspecteur, El Rahhal and more.
 - **The value slide in dinars too.** The API-price estimate also shows an approximate figure in DT.
 
 ## What you'll get
 
-Up to 23 full-screen slides you tap through like a story. These screenshots use the built-in sample data from a made-up user, so yours will show your own numbers.
+Up to 26 full-screen slides you tap through like a story. These screenshots use the built-in sample data from a made-up user, so yours will show your own numbers.
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/cover.jpg" width="180" alt="Cover slide"> | <img src="docs/first-prompt.jpg" width="180" alt="Your first prompt of the year"> | <img src="docs/days.jpg" width="180" alt="Days active as twelve calendars"> | <img src="docs/hours.jpg" width="180" alt="Hours with Claude"> |
-| Cover | Awel prompt | Dima 7adher | 3addit X se3a |
-| <img src="docs/top-model.jpg" width="180" alt="Top model reveal"> | <img src="docs/projects.jpg" width="180" alt="Top projects"> | <img src="docs/skills.jpg" width="180" alt="Most-played skills"> | <img src="docs/clock.jpg" width="180" alt="Claude clock"> |
-| El model el awel | A7sen projets | 3al répétition | Se3et Claude |
-| <img src="docs/receipts.jpg" width="180" alt="The receipts"> | <img src="docs/personality.jpg" width="180" alt="Claude personality"> | | |
-| El 7sebet | Chakhsiyet Claude | | |
+| <img src="docs/cover.jpg" width="180" alt="Cover"> | <img src="docs/intro.jpg" width="180" alt="Intro on a margoum carpet"> | <img src="docs/days.jpg" width="180" alt="Days active on Tozeur bricks"> | <img src="docs/calendar.jpg" width="180" alt="Twelve calendars"> |
+| Cover | Intro | Dima 7adher | El calendrier |
+| <img src="docs/hours.jpg" width="180" alt="Hours on a bougainvillea wall"> | <img src="docs/words.jpg" width="180" alt="Prompts and words on Nabeul ceramic"> | <img src="docs/model-tease.jpg" width="180" alt="Teaser in Sidi Bou Said"> | <img src="docs/top-model.jpg" width="180" alt="Top model"> |
+| 3addit X se3a | El 7ki | Teaser | El model el awel |
+| <img src="docs/model-rank.jpg" width="180" alt="Model ranking"> | <img src="docs/projects.jpg" width="180" alt="Top projects"> | <img src="docs/skills.jpg" width="180" alt="Skills on olive branches"> | <img src="docs/big-day.jpg" width="180" alt="Biggest day on a margoum carpet"> |
+| Ba9i el équipe | A7sen projets | 3al répétition | A kbar nhar |
+| <img src="docs/receipts.jpg" width="180" alt="The receipts"> | <img src="docs/clock.jpg" width="180" alt="Claude clock"> | <img src="docs/persona-tease.jpg" width="180" alt="Teaser in the medina at night"> | <img src="docs/personality.jpg" width="180" alt="Claude personality"> |
+| El 7sebet | Se3et Claude | Teaser | Chakhsiyet Claude |
 
 At the end you get a 1080x1920 share card in four colours: flag red, Sidi Bou Said blue, night and whitewash. It leaves out your prompts and project names, so it's safe to post.
 
@@ -112,8 +115,8 @@ Claude Code deletes sessions older than 30 days by default. To keep a whole year
 
 ## Credits
 
-Built on [Claude Wrapped](https://github.com/nateherkai/claude-wrapped) by Nate Herk / AI Automation Society. The Tunisian design, Derja copy, oud and darbuka soundtrack and multi-profile support are added in this fork.
+Built on [Claude Wrapped](https://github.com/nateherkai/claude-wrapped) by Nate Herk / AI Automation Society. The Tunisian design, painted backgrounds (made with an image model), Derja copy, oud and darbuka soundtrack and multi-profile support are added in this fork by [Raed Ouerfelli](https://ouerfelli-raed.com).
 
 ## License
 
-MIT. The AIS logo in `assets/` is a trademark of AI Automation Society and isn't covered by the license.
+MIT.

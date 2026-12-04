@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Wrapped</title>
-<link rel="icon" href="__AIS_LOGO_DARK__">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E70013'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23E70013'/%3E%3Ccircle cx='36' cy='32' r='10.5' fill='%23fff'/%3E%3Cpath d='M37 32l9.5-3.1-5.9 8.1v-10l5.9 8.1z' fill='%23E70013'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -39,6 +39,7 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .slide{position:absolute;inset:0;padding:17cqw 8cqw 9cqw;display:flex;flex-direction:column;overflow:clip;opacity:0;pointer-events:none;transition:opacity .45s ease}
 .slide.active{opacity:1;pointer-events:auto}
 .slide .shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.slide.art::before,.slide.art::after,.slide.art .shapes,.slide.art .ring{display:none}
 .slide::before{content:"";position:absolute;inset:0;pointer-events:none;background:currentColor;opacity:.055;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'3'%3E%3Cpath%20d%3D'M50.0%2020.0L58.8%2028.8L71.2%2028.8L71.2%2041.2L80.0%2050.0L71.2%2058.8L71.2%2071.2L58.8%2071.2L50.0%2080.0L41.2%2071.2L28.8%2071.2L28.8%2058.8L20.0%2050.0L28.8%2041.2L28.8%2028.8L41.2%2028.8Z'%2F%3E%3Cpath%20d%3D'M0.0%20-18.0L5.3%20-12.7L12.7%20-12.7L12.7%20-5.3L18.0%200.0L12.7%205.3L12.7%2012.7L5.3%2012.7L0.0%2018.0L-5.3%2012.7L-12.7%2012.7L-12.7%205.3L-18.0%200.0L-12.7%20-5.3L-12.7%20-12.7L-5.3%20-12.7Z'%2F%3E%3Cpath%20d%3D'M100.0%20-18.0L105.3%20-12.7L112.7%20-12.7L112.7%20-5.3L118.0%200.0L112.7%205.3L112.7%2012.7L105.3%2012.7L100.0%2018.0L94.7%2012.7L87.3%2012.7L87.3%205.3L82.0%200.0L87.3%20-5.3L87.3%20-12.7L94.7%20-12.7Z'%2F%3E%3Cpath%20d%3D'M0.0%2082.0L5.3%2087.3L12.7%2087.3L12.7%2094.7L18.0%20100.0L12.7%20105.3L12.7%20112.7L5.3%20112.7L0.0%20118.0L-5.3%20112.7L-12.7%20112.7L-12.7%20105.3L-18.0%20100.0L-12.7%2094.7L-12.7%2087.3L-5.3%2087.3Z'%2F%3E%3Cpath%20d%3D'M100.0%2082.0L105.3%2087.3L112.7%2087.3L112.7%2094.7L118.0%20100.0L112.7%20105.3L112.7%20112.7L105.3%20112.7L100.0%20118.0L94.7%20112.7L87.3%20112.7L87.3%20105.3L82.0%20100.0L87.3%2094.7L87.3%2087.3L94.7%2087.3Z'%2F%3E%3Cpath%20d%3D'M50%2020L80%2050L50%2080L20%2050Z'%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'6'%2F%3E%3C%2Fsvg%3E") 0 0/22cqw 22cqw repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'3'%3E%3Cpath%20d%3D'M50.0%2020.0L58.8%2028.8L71.2%2028.8L71.2%2041.2L80.0%2050.0L71.2%2058.8L71.2%2071.2L58.8%2071.2L50.0%2080.0L41.2%2071.2L28.8%2071.2L28.8%2058.8L20.0%2050.0L28.8%2041.2L28.8%2028.8L41.2%2028.8Z'%2F%3E%3Cpath%20d%3D'M0.0%20-18.0L5.3%20-12.7L12.7%20-12.7L12.7%20-5.3L18.0%200.0L12.7%205.3L12.7%2012.7L5.3%2012.7L0.0%2018.0L-5.3%2012.7L-12.7%2012.7L-12.7%205.3L-18.0%200.0L-12.7%20-5.3L-12.7%20-12.7L-5.3%20-12.7Z'%2F%3E%3Cpath%20d%3D'M100.0%20-18.0L105.3%20-12.7L112.7%20-12.7L112.7%20-5.3L118.0%200.0L112.7%205.3L112.7%2012.7L105.3%2012.7L100.0%2018.0L94.7%2012.7L87.3%2012.7L87.3%205.3L82.0%200.0L87.3%20-5.3L87.3%20-12.7L94.7%20-12.7Z'%2F%3E%3Cpath%20d%3D'M0.0%2082.0L5.3%2087.3L12.7%2087.3L12.7%2094.7L18.0%20100.0L12.7%20105.3L12.7%20112.7L5.3%20112.7L0.0%20118.0L-5.3%20112.7L-12.7%20112.7L-12.7%20105.3L-18.0%20100.0L-12.7%2094.7L-12.7%2087.3L-5.3%2087.3Z'%2F%3E%3Cpath%20d%3D'M100.0%2082.0L105.3%2087.3L112.7%2087.3L112.7%2094.7L118.0%20100.0L112.7%20105.3L112.7%20112.7L105.3%20112.7L100.0%20118.0L94.7%20112.7L87.3%20112.7L87.3%20105.3L82.0%20100.0L87.3%2094.7L87.3%2087.3L94.7%2087.3Z'%2F%3E%3Cpath%20d%3D'M50%2020L80%2050L50%2080L20%2050Z'%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'6'%2F%3E%3C%2Fsvg%3E") 0 0/22cqw 22cqw repeat}
 .slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4.6cqw;pointer-events:none;background:var(--ac,currentColor);opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2040%2020'%3E%3Cpath%20d%3D'M0%2020L10%204L20%2020Z%20M20%2020L30%204L40%2020Z'%20%2F%3E%3Cpath%20d%3D'M10%200L14%204L10%208L6%204Z'%2F%3E%3Cpath%20d%3D'M30%200L34%204L30%208L26%204Z'%2F%3E%3Crect%20y%3D'18'%20width%3D'40'%20height%3D'2'%2F%3E%3C%2Fsvg%3E") 0 100%/9.2cqw 4.6cqw repeat-x;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2040%2020'%3E%3Cpath%20d%3D'M0%2020L10%204L20%2020Z%20M20%2020L30%204L40%2020Z'%20%2F%3E%3Cpath%20d%3D'M10%200L14%204L10%208L6%204Z'%2F%3E%3Cpath%20d%3D'M30%200L34%204L30%208L26%204Z'%2F%3E%3Crect%20y%3D'18'%20width%3D'40'%20height%3D'2'%2F%3E%3C%2Fsvg%3E") 0 100%/9.2cqw 4.6cqw repeat-x;z-index:3}
 .slide .content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%}
@@ -95,6 +96,9 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .opts{display:flex;flex-direction:column;gap:3cqw}
 .opt{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:4.6cqw 5cqw;border-radius:99cqw;font-weight:800;font-size:6.6cqw;border:.6cqw solid currentColor;transition:transform .2s, background .3s, color .3s;position:relative;z-index:35}
 .opt:hover{transform:scale(1.02)}
+.slide.art.lt{text-shadow:0 .3cqw 2cqw rgba(0,0,0,.45)}
+.slide.art.lt :is(.tile,.opt,[style*=background]){text-shadow:none}
+.slide.art .opt:not(.right){background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .opt.right{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .opt.wrong{opacity:.4;animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-2cqw)}75%{transform:translateX(2cqw)}}
@@ -120,7 +124,7 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .actions button{all:unset;cursor:pointer;flex:1;text-align:center;padding:3.2cqw 2cqw;border-radius:99cqw;font-weight:800;font-size:3.7cqw;white-space:nowrap;background:#fff;color:var(--ink)}
 .actions button.ghost{background:transparent;color:#fff;border:.5cqw solid rgba(255,255,255,.6)}
 .presented{display:flex;align-items:center;justify-content:center;gap:2.4cqw;margin-top:3.6cqw;font:700 2.6cqw/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.9}
-.presented img{height:6.2cqw;width:auto}
+.presented{color:inherit;text-decoration:none}
 .unofficial{text-align:center;margin-top:1.6cqw;font:500 2.1cqw/1.3 var(--mono);opacity:.45}
 .start{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3cqw;padding:4.4cqw 8cqw;border-radius:99cqw;background:var(--ink);color:var(--cream);font-weight:800;font-size:5.4cqw;position:relative;z-index:35}
 .start svg{width:5cqw;height:5cqw;fill:currentColor}
@@ -172,7 +176,6 @@ let D; try { D = JSON.parse(raw); } catch { D = null; }
 const params = new URLSearchParams(location.search);
 if (!D || params.has('demo')) D = DEMO;
 const MUTED_START = params.has('mute');
-const LOGO_DARK = "__AIS_LOGO_DARK__", LOGO_LIGHT = "__AIS_LOGO_LIGHT__";
 
 /* ============================== helpers ============================== */
 const $ = s => document.querySelector(s);
@@ -234,6 +237,17 @@ const P = {
   sun:    {bg:'#F2B233', fg:'#10213F', ac:'#E70013', soft:'rgba(16,33,63,.09)'},
   night:  {bg:'#0A1F4A', fg:'#F7F2E8', ac:'#D2307A', soft:'rgba(255,255,255,.1)'},
 };
+
+// painted backgrounds per theme (filled in at build time from assets/bg)
+const BG = Object.fromEntries(Object.entries({ cream: '__BG_kallaline__', orange: '__BG_kilim__', violet: '__BG_sidi__', pink: '__BG_bougainvillea__', lime: '__BG_tozeur__', sky: '__BG_nabeul__', forest: '__BG_olive__', sun: '__BG_pop__', night: '__BG_medina__' }).filter(([, v]) => v && !v.startsWith('__')));
+// how much of the theme colour is laid over each picture so text stays readable (busier pictures get more)
+const WASH = { cream: .55, orange: .4, violet: .3, pink: .25, lime: .6, sky: .6, forest: .2, sun: .68, night: .5 };
+const artBg = t => { const h = P[t].bg.replace('#', ''), c = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)).join(','), a = WASH[t] ?? .3; return `linear-gradient(rgba(${c},.9),rgba(${c},0) 8cqh),linear-gradient(rgba(${c},${a}),rgba(${c},${a})),url(${BG[t]}) center/cover no-repeat,${P[t].bg}`; };
+// where each picture is calm enough for text: top and bottom bands to avoid (share of height), side margin (share of width)
+const SAFE = { cream: [.2, .05, .14], orange: [.22, .26, .07], violet: [.17, .5, .07], pink: [.19, .34, .07], lime: [.27, .29, .1], sky: [.28, .31, .07], forest: [.2, .26, .07], sun: [.23, .37, .07], night: [.23, .3, .17] };
+const hasArt = s => s.art !== false && !!BG[s.theme];
+const artPad = t => { const [a, b, c] = SAFE[t] || [.12, .12, .08]; return `padding:${a * 100}cqh ${Math.max(8, c * 100)}cqw ${b * 100}cqh;`; };
+if (BG.violet) P.violet = {bg:'#9FD3EE', fg:'#0A1F4A', ac:'#E70013', soft:'rgba(16,33,63,.09)'};
 
 /* decorative shapes: Tunisian motifs (khatem star, jasmine, khamsa, Sidi Bou Said door, zellige), never logos */
 const circ = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
@@ -419,7 +433,13 @@ if (D.firstPrompt) {
 }
 
 // 4. Days: twelve little wall calendars
-add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
+add({ id: 'days', theme: 'lime', dur: 6000, energy: 2, html: () => `
+  <div class="content" style="justify-content:center">
+    <div class="kicker a" style="--d:.1s">Dima 7adher</div>
+    <div class="h1 a mt1" style="--d:.2s">7allit Claude <span style="color:#0B5CAD">${fmt(T.activeDays)}</span> nhar hal 3am.</div>
+    ${T.longestStreak > 1 ? `<div class="h3 a mt3" style="--d:1.2s">A twal streak: ${fmt(T.longestStreak)} nhar wra ba3dhhom${T.streakEnd ? ', wfé ' + dateLong(T.streakEnd) : ''}.</div>` : ''}
+  </div>` });
+add({ id: 'days-cal', theme: 'lime', art: false, dur: 7500, energy: 2, html: () => {
   const vals = Object.values(D.heat || {}).sort((a, b) => a - b); const q = p => vals[Math.floor(p * (vals.length - 1))] || 1;
   const q1 = q(.25), q2 = q(.5), q3 = q(.8);
   const col = v => !v ? 'rgba(16,33,63,.09)' : v <= q1 ? 'rgba(11,92,173,.35)' : v <= q2 ? 'rgba(11,92,173,.62)' : v <= q3 ? '#0B5CAD' : '#10213F';
@@ -428,11 +448,9 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
     for (let d = 1; d <= days; d++) { const k = `${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; cells.push(`<i style="background:${col((D.heat || {})[k] || 0)};--d:${(0.5 + m*0.1 + d*0.005).toFixed(3)}s"></i>`); }
     return `<div class="mon"><div class="mn">${MONTHS_S[m]}</div><div class="cal">${cells.join('')}</div></div>`; }).join('');
   return `<div class="content">
-    <div class="kicker a" style="--d:.1s">Dima 7adher</div>
-    <div class="h1 a mt1" style="--d:.2s">7allit Claude <span style="color:#0B5CAD">${fmt(T.activeDays)}</span> nhar hal 3am.</div>
+    <div class="kicker a" style="--d:.1s">El calendrier mte3ek</div>
+    <div class="h2 a mt1" style="--d:.2s">Kol morba3 nhar. Kol ma ghma9, kol ma khdemt akther.</div>
     <div class="months mt3">${months}</div>
-    <div class="spacer"></div>
-    ${T.longestStreak > 1 ? `<div class="h3 a" style="--d:2.2s">A twal streak: ${fmt(T.longestStreak)} nhar wra ba3dhhom${T.streakEnd ? ', wfé ' + dateLong(T.streakEnd) : ''}.</div>` : ''}
   </div>`; } });
 
 // 5. Quiz (guess first, then reveal)
@@ -443,7 +461,7 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
   let opts = [actual, nice(actual * 0.38), nice(actual * 2.6)];
   if (new Set(opts).size < 3) opts = [actual, actual + 7, Math.max(1, Math.round(actual / 3))];
   opts = opts.map(v => ({ v, right: v === actual })).sort(() => Math.random() - .5);
-  add({ id: 'quiz', theme: 'violet', dur: 0, energy: 2, quiz: true, html: () => `
+  add({ id: 'quiz', theme: 'violet', art: false, dur: 0, energy: 2, quiz: true, html: () => `
     ${shapes([{k:'star',x:72,y:38,w:30,c:'#F2B233',t:22,r:90},{k:'ring',x:-22,y:34,w:36,c:'#D2307A'}])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">Lo3ba sghira</div>
@@ -468,9 +486,9 @@ add({ id: 'hours', theme: 'pink', dur: 8000, energy: 3, cue: 'impact', html: () 
     <div class="h2 a" style="--d:.2s">3addit</div>
     <div class="big a" style="--d:.35s;font-size:${bigSize(fmt(timeN))}cqw" data-count="${timeN}">0</div>
     <div class="h2 a" style="--d:.5s">${timeU} m3a Claude.</div>
+    <div class="h3 a mt3" style="--d:1.6s">Ya3ni ${hours >= 48 ? fmt(Math.round(hours / 24)) + ' nhar kemel, lil w nhar' : hours >= 8 ? Math.round(hours / 8) + ' nhar khedma kemel' : 'bidaya mezyena'}.</div>
     <div class="spacer"></div>
-    <div class="h3 a" style="--d:1.6s">Ya3ni ${hours >= 48 ? fmt(Math.round(hours / 24)) + ' nhar kemel, lil w nhar' : hours >= 8 ? Math.round(hours / 8) + ' nhar khedma kemel' : 'bidaya mezyena'}.</div>
-    ${T.claudeHours > hours * 1.15 ? `<div class="body a mt2" style="--d:2.2s">W 5atrek dawwart barcha sessions fi nafs el wa9t, Claude wa7dou sajjel <b>${fmt(T.claudeHours)} se3a</b> khedma lik.</div>` : ''}
+    ${T.claudeHours > hours * 1.15 && !BG.pink ? `<div class="body a mt2" style="--d:2.2s">W 5atrek dawwart barcha sessions fi nafs el wa9t, Claude wa7dou sajjel <b>${fmt(T.claudeHours)} se3a</b> khedma lik.</div>` : ''}
   </div>` });
 
 // 7. Prompts and words
@@ -480,35 +498,45 @@ add({ id: 'hours', theme: 'pink', dur: 8000, energy: 3, cue: 'impact', html: () 
   const bookColors = ['#10213F','#E70013','#0B5CAD','#FFF6EA','#D2307A','#F2B233','#3E4F24','#C8432B'];
   add({ id: 'words', theme: 'sky', dur: 8500, energy: 3, html: () => `
     ${shapes([{k:'circle',x:-14,y:42,w:30,c:'#FFF6EA',o:.55}])}
-    <div class="content">
+    <div class="content" style="justify-content:center">
       <div class="kicker a" style="--d:.1s">El 7ki</div>
       <div class="h1 a mt1" style="--d:.2s">B3atht <span data-count="${T.prompts}">0</span> prompt.</div>
       <div class="h2 a mt2" style="--d:1.2s">Claude jéwbek b ${short(T.claudeWords)} kelma.</div>
+    </div>` });
+  add({ id: 'books', theme: 'sky', art: false, dur: 7000, energy: 3, html: () => `
+    ${shapes([{k:'circle',x:-14,y:42,w:30,c:'#FFF6EA',o:.55}])}
+    <div class="content">
+      <div class="kicker a" style="--d:.1s">Ken tetktib ktob</div>
+      <div class="h2 a mt1" style="--d:.2s">El kelmet elli ktebhom Claude lik, 7othom 3al étagère.</div>
       <div class="spacer"></div>
       <div class="books">${Array.from({ length: nBooks }, (_, i) => `<i style="height:${(nBooks > 18 ? 12 : 18) + (i*37)%(nBooks > 18 ? 8 : 14)}cqw;background:${bookColors[i % bookColors.length]};--d:${(1.8 + i*0.06).toFixed(2)}s"></i>`).join('')}</div>
-      <div class="h3 a mt2" style="--d:2.4s">${novels >= 1 ? `Ya3ni 9rib ${fmt(Math.round(novels))} roman kemlin.` : `Ya3ni ${fmt(T.claudeWords)} kelma, ktebhom lik enti bark.`}</div>
+      <div class="h2 a mt2" style="--d:2.4s">${novels >= 1 ? `Ya3ni 9rib ${fmt(Math.round(novels))} roman kemlin.` : `Ya3ni ${fmt(T.claudeWords)} kelma, ktebhom lik enti bark.`}</div>
     </div>` });
 }
 
 // 8-9. Top model
 if (topModel) {
-  add({ id: 'model-tease', theme: 'night', dur: 3800, energy: 2, cue: 'riser', html: () => `
+  add({ id: 'model-tease', theme: 'violet', dur: 3800, energy: 2, cue: 'riser', html: () => `
     ${shapes([{k:'ring',x:10,y:30,w:80,c:'#D2307A',t:8,o:.6},{k:'ring',x:24,y:38,w:52,c:'#0B5CAD',t:10,o:.8}])}
     <div class="content" style="justify-content:center;text-align:center">
       <div class="h2 a" style="--d:.1s">Men kol el models elli stamaltehom hal 3am,</div>
-      <div class="h2 a mt2" style="--d:1.2s;color:#D2307A">wa7ed kén 7bibek.</div>
+      <div class="h2 a mt2" style="--d:1.2s;color:#E70013">wa7ed kén 7bibek.</div>
     </div>` });
   const others = D.models.slice(1, 5);
   const maxShare = D.models[0].share || 1;
   add({ id: 'model', theme: 'sun', dur: 9000, energy: 4, cue: 'impact', html: () => `
     ${shapes([{k:'star',x:46,y:4,w:66,c:'#FFFFFF',t:26,r:120,o:.55},{k:'circle',x:-16,y:44,w:34,c:'#0B5CAD'}])}
-    <div class="content">
+    <div class="content" style="justify-content:center">
       <div class="kicker a" style="--d:.1s">El model el awel</div>
-      <div class="big pop" style="--d:.25s;font-size:${bigSize(topModel.name.split(' ').reduce((a, w) => w.length > a.length ? w : a, ''), 40)}cqw;margin-top:4cqw;line-height:.86">${topModel.name.split(' ').map(esc).join('<br>')}</div>
+      <div class="big pop" style="--d:.25s;font-size:${bigSize(topModel.name.split(' ').reduce((a, w) => w.length > a.length ? w : a, ''), BG.sun ? 30 : 40)}cqw;margin-top:4cqw;line-height:.86">${topModel.name.split(' ').map(esc).join('<br>')}</div>
       <div class="h3 a mt2" style="--d:.8s">${pct(topModel.share)} men kol chay 3malou Claude lik khdem b ${esc(topModel.name)}.</div>
-      <div class="spacer"></div>
-      ${others.length ? `<div class="kicker a" style="--d:1.4s">Ba9i el équipe</div>
-      <div class="rank mt1">${others.map((m, i) => `<div class="barrow a" style="--d:${1.5 + i*.15}s"><span class="lab">${i+2}. ${esc(m.name)}</span><span class="track" style="background:rgba(16,33,63,.1)"><span class="fill" data-w="${Math.max(4, m.share / maxShare * 100)}" style="background:#10213F"></span></span><span class="val">${pct(m.share)}</span></div>`).join('')}</div>` : ''}
+    </div>` });
+  if (others.length) add({ id: 'model-rank', theme: 'sun', art: false, dur: 7000, energy: 3, html: () => `
+    ${shapes([{k:'star',x:60,y:62,w:56,c:'#FFFFFF',t:26,r:120,o:.5},{k:'circle',x:-16,y:30,w:30,c:'#0B5CAD'}])}
+    <div class="content">
+      <div class="kicker a" style="--d:.1s">Ba9i el équipe</div>
+      <div class="h2 a mt1" style="--d:.2s">W hedhom el models elli 3awnouh.</div>
+      <div class="rank mt3">${D.models.slice(0, 5).map((m, i) => `<div class="barrow a" style="--d:${.6 + i*.15}s"><span class="lab">${i+1}. ${esc(m.name)}</span><span class="track" style="background:rgba(16,33,63,.1)"><span class="fill" data-w="${Math.max(4, m.share / maxShare * 100)}" style="background:${i ? '#10213F' : '#E70013'}"></span></span><span class="val">${pct(m.share)}</span></div>`).join('')}</div>
     </div>` });
 }
 
@@ -530,7 +558,7 @@ if ((D.projects || []).length > 1) {
 
 // 10b. The Claude app (only with a claude.ai export)
 if (CH && CH.conversations) {
-  add({ id: 'chat', theme: 'cream', dur: 9000, energy: 3, html: () => `
+  add({ id: 'chat', theme: 'cream', art: false, dur: 9000, energy: 3, html: () => `
     ${shapes([{k:'circle',x:66,y:16,w:42,c:'#0B5CAD',t:18}])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">Fi app Claude</div>
@@ -559,7 +587,7 @@ if (CH && CH.conversations) {
         <div class="h2 a mt1" style="--d:.2s">El ${(D.skills || []).length ? 'skills' : 'commands'} elli dima tlansihom.</div>
         <div class="rank mt3">${list.slice(0, 5).map((s, i) => `<div class="row slideL" style="--d:${.5 + i*.18}s"><span class="n" style="color:#F2B233">${i+1}</span><span class="t"><b>/${esc(s.name)}</b><small>t3awdet ${fmt(s.count)} marra</small></span></div>`).join('')}</div>
         <div class="spacer"></div>
-        <div class="body a" style="--d:1.8s">/${esc(list[0].name)} kenet ughniyet el 3am.</div>
+        ${BG.forest ? '' : `<div class="body a" style="--d:1.8s">/${esc(list[0].name)} kenet ughniyet el 3am.</div>`}
       </div>` });
   }
 }
@@ -597,7 +625,7 @@ if ((D.useCases || []).length) {
         if (circles.every(c => Math.hypot(c.x - x, c.y - y) >= c.r + r + 1)) best = { x, y, r }; }
       if (best) circles.push({ ...best, u, i }); else ok = false; });
     if (ok) break; }
-  add({ id: 'usecases', theme: 'pink', dur: 8500, energy: 3, html: () => `
+  add({ id: 'usecases', theme: 'pink', art: false, dur: 8500, energy: 3, html: () => `
     <div class="content">
       <div class="kicker a" style="--d:.1s">El genres mte3ek</div>
       <div class="h2 a mt1" style="--d:.2s">Stamalt Claude fi ${fmt(D.useCases.length)} anwa3 mta3 khedma. El genre el awel: ${esc(tg(top1.name))}.</div>
@@ -608,7 +636,7 @@ if ((D.useCases || []).length) {
 // 14. Languages
 if ((D.langs || []).length) {
   const L = D.langs.slice(0, 6); const lc = ['#E70013','#0B5CAD','#10213F','#D2307A','#3E4F24','#F2B233'];
-  add({ id: 'langs', theme: 'sky', dur: 7000, energy: 2, html: () => `
+  add({ id: 'langs', theme: 'sky', art: false, dur: 7000, energy: 2, html: () => `
     ${shapes([{k:'grid',x:66,y:70,w:34,c:'#10213F',o:.45},{k:'star',x:-10,y:-4,w:34,c:'#FFF6EA',r:90}])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">El lou8at</div>
@@ -624,7 +652,7 @@ if ((D.langs || []).length) {
   const wd = D.weekdays || []; const topDay = wd.length ? DAYS[wd.indexOf(Math.max(...wd))] : null;
   const bars = H.map((v, h) => { const a = (h / 24) * Math.PI * 2 - Math.PI / 2; const r0 = 22, r1 = 22 + (v / mx) * 24;
     return `<line x1="${50 + r0*Math.cos(a)}" y1="${50 + r0*Math.sin(a)}" x2="${50 + r1*Math.cos(a)}" y2="${50 + r1*Math.sin(a)}" stroke="${h === ph ? '#D2307A' : '#F7F2E8'}" stroke-width="3.4" stroke-linecap="round" class="pop" style="--d:${(.6 + h*.04).toFixed(2)}s;transform-origin:50px 50px"/>`; }).join('');
-  add({ id: 'clock', theme: 'night', dur: 8000, energy: 2, html: () => `
+  add({ id: 'clock', theme: 'night', art: false, dur: 8000, energy: 2, html: () => `
     <div class="content">
       <div class="kicker a" style="--d:.1s">Se3et Claude mte3ek</div>
       <div class="h1 a mt1" style="--d:.2s">Enti <span style="color:#D2307A">${esc(TN.clock[D.clock?.label] || D.clock?.label || 'Bannay')}</span>.</div>
@@ -654,7 +682,7 @@ if (D.biggestDay) {
         <div class="tile pop" style="--d:1.15s;background:#10213F;color:#FFF6EA"><b style="font-size:8.6cqw">${DAYS_S[dt(b.date).getDay()]}</b><span>${DAYS[dt(b.date).getDay()]}, ${dateLong(b.date)}</span></div>
       </div>
       <div class="spacer"></div>
-      ${lsTxt ? `<div class="h3 a" style="--d:1.8s">A twal session dé9et ${lsTxt}${ls.project ? ' fi ' + esc(ls.project) : ''}.</div>` : ''}
+      ${lsTxt && !BG.orange ? `<div class="h3 a" style="--d:1.8s">A twal session dé9et ${lsTxt}${ls.project ? ' fi ' + esc(ls.project) : ''}.</div>` : ''}
     </div>` });
 }
 
@@ -678,7 +706,7 @@ if (D.biggestDay) {
   const extra = all.filter(x => !x.force && x.v > 0).sort((a, b) => (b.v > 999 ? 0 : b.v) - (a.v > 999 ? 0 : a.v)).slice(0, 3);
   const tiles = forced.concat(extra).slice(0, 6);
   const tc = [['#10213F','#F2B233'],['#FFF6EA','#10213F'],['#E70013','#10213F'],['#D2307A','#10213F'],['#10213F','#FFF6EA'],['#2AA6A6','#10213F']];
-  add({ id: 'receipts', theme: 'violet', dur: 10000, energy: 3, html: () => `
+  add({ id: 'receipts', theme: 'violet', art: false, dur: 10000, energy: 3, html: () => `
     <div class="content">
       <div class="kicker a" style="--d:.1s">El 7sebet</div>
       <div class="h2 a mt1" style="--d:.2s">7sebna 7atta el 7weyej esghar.</div>
@@ -703,7 +731,7 @@ if ((D.value?.usd || 0) > 0) {
 // 19. Top percent
 if (D.value?.topPct != null) {
   const tp = D.value.topPct; const lit = Math.max(1, Math.round(tp * 10));
-  add({ id: 'toppct', theme: 'violet', dur: 9000, energy: 4, html: () => `
+  add({ id: 'toppct', theme: 'violet', art: false, dur: 9000, energy: 4, html: () => `
     <div class="content">
       <div class="kicker a" style="--d:.1s">Fin enti mel lokhrin</div>
       <div class="h2 a mt1" style="--d:.2s">Enti fil</div>
@@ -748,7 +776,7 @@ add({ id: 'summary', theme: 'ink', dur: 0, energy: 1, html: () => `
     <div class="swatches" id="swatches"></div>
     <div class="actions"><button id="saveBtn">Sajjel taswira</button><button class="ghost" id="shareBtn">Partagi</button><button class="ghost" id="replayBtn">3awed</button></div>
     ${D.coverage?.partial ? `<div class="foot" style="text-align:center;margin-top:2.4cqw">El history ${CH ? 'mta3 Claude Code ' : ''}mte3ek tebda men ${dateLong(D.coverage.codeFirstDay || D.coverage.firstDay)}. Claude Code yfasa5 el sessions el 9dom ba3d 30 nhar. 7ott "cleanupPeriodDays": 400 fi ~/.claude/settings.json bech ykoun 3andek Wrapped kemel el 3am ejjey.</div>` : ''}
-    <div class="presented">Presented by <img src="${LOGO_DARK}" alt="AIS"></div>
+    <a class="presented" href="https://ouerfelli-raed.com" target="_blank" rel="noopener">ouerfelli-raed.com</a>
     <div class="unofficial">Projet mta3 fans, mouch rasmi. Ma 3andou 7atta 3ale9a b Anthropic walla Spotify.</div>
   </div>`,
   enter(el) { Card.mount(el); } });
@@ -756,17 +784,15 @@ add({ id: 'summary', theme: 'ink', dur: 0, energy: 1, html: () => `
 /* ============================== share card (canvas, 1080x1920) ============================== */
 const Card = (() => {
   const THEMES = [
-    { name: '7mar',   bg: '#E70013', fg: '#FFFFFF', panel: '#FFFFFF', pfg: '#E70013', ac: '#FFFFFF', logo: 'dark' },
-    { name: 'zra9',   bg: '#0B5CAD', fg: '#FFFFFF', panel: '#F7F2E8', pfg: '#0B5CAD', ac: '#F2B233', logo: 'dark' },
-    { name: 'lil',    bg: '#0E1A30', fg: '#F7F2E8', panel: '#F2B233', pfg: '#0E1A30', ac: '#E70013', logo: 'dark' },
-    { name: 'jir',    bg: '#F7F2E8', fg: '#10213F', panel: '#0B5CAD', pfg: '#FFFFFF', ac: '#E70013', logo: 'light' },
+    { name: '7mar',   bg: '#E70013', fg: '#FFFFFF', panel: '#FFFFFF', pfg: '#E70013', ac: '#FFFFFF' },
+    { name: 'zra9',   bg: '#0B5CAD', fg: '#FFFFFF', panel: '#F7F2E8', pfg: '#0B5CAD', ac: '#F2B233' },
+    { name: 'lil',    bg: '#0E1A30', fg: '#F7F2E8', panel: '#F2B233', pfg: '#0E1A30', ac: '#E70013' },
+    { name: 'jir',    bg: '#F7F2E8', fg: '#10213F', panel: '#0B5CAD', pfg: '#FFFFFF', ac: '#E70013' },
   ];
   let theme = 0, blob = null;
-  const imgs = {}; const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   async function draw() {
     const th = THEMES[theme]; const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
     try { await document.fonts.load('800 100px "Bricolage Grotesque"'); await document.fonts.load('700 30px "JetBrains Mono"'); } catch {}
-    imgs.dark ||= await load(LOGO_DARK); imgs.light ||= await load(LOGO_LIGHT);
     const F = (w, s, fam = 'Bricolage Grotesque') => `${w} ${s}px "${fam}", Arial, sans-serif`;
     const M = (w, s) => F(w, s, 'JetBrains Mono');
     const fit = (txt, w, max, min, weight = 800) => { let s = max; x.font = F(weight, s); while (s > min && x.measureText(txt).width > w) { s -= 2; x.font = F(weight, s); } return s; };
@@ -805,10 +831,9 @@ const Card = (() => {
     // top genre line
     const g = (D.useCases || []).find(u => u.name !== 'Everything else');
     x.fillStyle = th.fg; x.font = M(700, 26); x.fillText('EL GENRE EL AWEL', 80, 1655); x.font = F(800, 52); x.fillText(ell(g ? tg(g.name) : 'Bni', 920), 80, 1718);
-    // footer: presented by AIS
+    // footer: website
     x.globalAlpha = .55; for (let fx = 80; fx < 1000; fx += 40) { x.beginPath(); x.moveTo(fx, 1774); x.lineTo(fx + 20, 1748); x.lineTo(fx + 40, 1774); x.closePath(); x.fill(); } x.globalAlpha = 1;
-    x.font = M(700, 24); x.fillText('PRESENTED BY', 80, 1846);
-    const logo = th.logo === 'dark' ? imgs.dark : imgs.light; if (logo) { const h = 62, w = logo.width * h / logo.height; x.drawImage(logo, 300, 1802, w, h); }
+    x.font = M(700, 26); x.fillText('OUERFELLI-RAED.COM', 80, 1846);
     x.textAlign = 'right'; x.font = M(700, 24); x.fillText('/claude-wrapped', 1000, 1846); x.textAlign = 'left';
     return c;
   }
@@ -833,7 +858,7 @@ const Card = (() => {
 const Player = (() => {
   const stage = $('#stage'), host = $('#slides'), barsEl = $('#bars');
   let idx = 0, t0 = 0, elapsed = 0, paused = false, raf = 0, holdTimer = 0, held = false, started = false, waitUntil = 0;
-  host.innerHTML = S.map((s, i) => `<section class="slide" data-i="${i}" style="background:${P[s.theme].bg};color:${P[s.theme].fg};--ac:${P[s.theme].ac}">${s.html()}</section>`).join('');
+  host.innerHTML = S.map((s, i) => `<section class="slide${hasArt(s) ? ' art' + (/^#[c-f]/i.test(P[s.theme].fg) ? ' lt' : '') : ''}" data-i="${i}" style="${hasArt(s) ? artPad(s.theme) + 'background:' + artBg(s.theme) : 'background:' + P[s.theme].bg};color:${P[s.theme].fg};--ac:${P[s.theme].ac}">${s.html()}</section>`).join('');
   barsEl.innerHTML = S.map(() => '<div class="bar"><i></i></div>').join('');
   const slides = [...host.children], fills = [...barsEl.querySelectorAll('i')];
 

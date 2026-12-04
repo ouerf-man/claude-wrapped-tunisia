@@ -380,8 +380,8 @@ const tpl = fs.readFileSync(path.join(SKILL, 'assets', 'template.html'), 'utf8')
 const b64 = f => fs.readFileSync(path.join(SKILL, 'assets', f)).toString('base64');
 const html = tpl
   .replace('/*__WRAPPED_DATA__*/null', JSON.stringify(data).replace(/</g, '\\u003c'))
-  .replaceAll('__AIS_LOGO_DARK__', 'data:image/png;base64,' + b64('ais-logo-on-dark.png'))
-  .replaceAll('__AIS_LOGO_LIGHT__', 'data:image/png;base64,' + b64('ais-logo-on-light.png'));
+  // slide background art (assets/bg/<name>.webp); a missing file leaves that theme on its flat colour
+  .replace(/__BG_(\w+)__/g, (m, n) => fs.existsSync(path.join(SKILL, 'assets', 'bg', n + '.webp')) ? 'data:image/webp;base64,' + b64(path.join('bg', n + '.webp')) : '');
 const htmlPath = path.join(OUT_DIR, `claude-wrapped-${YEAR}.html`);
 fs.writeFileSync(htmlPath, html);
 
